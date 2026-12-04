@@ -33,17 +33,26 @@
 </head>
 <body>
   <main class="container">
-    <header class="blog-topbar">
-      <a href="/blog/" class="back-link">&larr; Blog</a>
-      <nav class="site-nav" aria-label="Site navigation">
-        <a href="/">Home</a>
-        <a href="mailto:alanli2001@gmail.com">Email</a>
-        <a href="https://www.linkedin.com/in/alan~li" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      </nav>
+    <header class="site-header">
+      <div class="header-top">
+        <a href="/" class="identity">
+          <img src="/assets/avatar.jpg" alt="Alan Li" class="avatar" width="48" height="48">
+          <div>
+            <div class="site-name">Alan Li</div>
+            <p class="site-subtitle">Software Engineer at Google · Mountain View, CA</p>
+          </div>
+        </a>
+        <nav class="site-nav" aria-label="Site navigation">
+          <a href="/blog/" class="nav-active">Blog</a>
+          <a href="mailto:alanli2001@gmail.com">Email</a>
+          <a href="https://www.linkedin.com/in/alan~li" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </nav>
+      </div>
     </header>
 
     <article class="post">
       <header class="post-header">
+        <a href="/blog/" class="back-link">&larr; Back to blog</a>
         {% assign words = content | number_of_words %}
         {% assign read_mins = words | divided_by: 200 | plus: 1 %}
         <div class="post-meta">
