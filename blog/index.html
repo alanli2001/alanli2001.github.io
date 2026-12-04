@@ -1,0 +1,59 @@
+---
+title: Blog
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blog — Alan Li</title>
+  <meta name="description" content="Personal notes on learning the ML systems stack — deep learning, accelerator architecture and programming, ML frameworks, compilers, pre- and post-training, and inference serving.">
+  <meta property="og:title" content="Blog — Alan Li">
+  <meta property="og:description" content="Personal notes on learning the ML systems stack — deep learning, accelerator architecture and programming, ML frameworks, compilers, pre- and post-training, and inference serving.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://alanli2001.github.io/blog/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23faf8f5' stroke='%23e7e2d8' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia, serif' font-size='32' fill='%231c1917'%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="blog-header">
+      <div class="blog-topbar">
+        <a href="/" class="brand-link">Alan Li</a>
+        <nav class="site-nav" aria-label="Site navigation">
+          <a href="/blog/" class="nav-active" aria-current="page">Blog</a>
+          <a href="mailto:alanli2001@gmail.com">Email</a>
+          <a href="https://www.linkedin.com/in/alan~li" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </nav>
+      </div>
+
+      <div class="blog-intro">
+        <h1 class="blog-heading">Blog</h1>
+        <p class="blog-subtitle">Personal notes on learning the ML systems stack — deep learning, accelerator architecture and programming, ML frameworks, compilers, pre- and post-training, and inference serving.</p>
+      </div>
+    </header>
+
+    <section class="post-list-section" aria-label="Blog posts">
+      {% if site.posts.size > 0 %}
+        <div class="post-list">
+          {% for post in site.posts %}
+            <article class="post-item">
+              <time class="experience-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %Y" }}</time>
+              <div class="post-item-body">
+                <h2 class="post-item-title">
+                  <a href="{{ post.url }}">{{ post.title }}</a>
+                </h2>
+                {% if post.description %}
+                  <p class="experience-desc">{{ post.description }}</p>
+                {% endif %}
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="blog-empty">Posts coming soon.</p>
+      {% endif %}
+    </section>
+  </main>
+</body>
+</html>

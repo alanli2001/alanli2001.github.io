@@ -1,0 +1,14 @@
+title: Alan Li
+description: Software Engineer at Google working on GPU execution for Voxel, GoogleSQL's query engine.
+url: "https://alanli2001.github.io"
+permalink: /blog/:title/
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  syntax_highlighter_opts:
+    css_class: highlight
+
+exclude:
+  - README.md
