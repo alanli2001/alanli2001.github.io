@@ -33,13 +33,13 @@ title: Blog
         </nav>
       </div>
 
-      <div class="blog-intro">
-        <h1 class="blog-heading">Blog</h1>
-        <p class="blog-subtitle">Personal notes on learning the ML systems stack — deep learning, accelerator architecture and programming, ML frameworks, compilers, pre- and post-training, and inference serving.</p>
+      <div class="intro">
+        <p>Personal notes on learning the ML systems stack — deep learning, accelerator architecture and programming, ML frameworks, compilers, pre- and post-training, and inference serving.</p>
       </div>
     </header>
 
-    <section class="post-list-section" aria-label="Blog posts">
+    <section class="experience-section" aria-labelledby="posts-heading">
+      <h1 id="posts-heading" class="section-title">Posts</h1>
       {% if site.posts.size > 0 %}
         <div class="post-list">
           {% for post in site.posts %}
