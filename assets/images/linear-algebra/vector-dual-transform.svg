@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 265" width="560" height="265" role="img" aria-label="Dual interpretation of vector v as the linear transformation x maps to v dot x: first project x onto v, then scale by the length of v">
+  <defs>
+    <marker id="vd-x" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="vd-v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#9a3412"/>
+    </marker>
+    <marker id="vd-scale" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0f766e"/>
+    </marker>
+  </defs>
+
+  <!-- Warm Paper background -->
+  <rect width="560" height="265" rx="8" fill="#f6f3ec"/>
+
+  <!-- Subtle coordinate grid (origin 160, 195; step 56px) -->
+  <g stroke="#e7e2d8" stroke-width="1">
+    <line x1="48" y1="0" x2="48" y2="265"/>
+    <line x1="104" y1="0" x2="104" y2="265"/>
+    <line x1="216" y1="0" x2="216" y2="265"/>
+    <line x1="272" y1="0" x2="272" y2="265"/>
+    <line x1="328" y1="0" x2="328" y2="265"/>
+    <line x1="384" y1="0" x2="384" y2="265"/>
+    <line x1="440" y1="0" x2="440" y2="265"/>
+    <line x1="496" y1="0" x2="496" y2="265"/>
+    <line x1="552" y1="0" x2="552" y2="265"/>
+
+    <line x1="0" y1="27" x2="560" y2="27"/>
+    <line x1="0" y1="83" x2="560" y2="83"/>
+    <line x1="0" y1="139" x2="560" y2="139"/>
+    <line x1="0" y1="251" x2="560" y2="251"/>
+  </g>
+
+  <!-- Main axes -->
+  <g stroke="#cfc8bc" stroke-width="1.4">
+    <line x1="160" y1="0" x2="160" y2="265"/>
+    <line x1="0" y1="195" x2="560" y2="195"/>
+  </g>
+
+  <!-- Tilted number line along v's direction (theta = 24 deg; unit step = (51.16, -22.78)) -->
+  <line x1="32.1" y1="251.9" x2="518.1" y2="35.6" stroke="#0f766e" stroke-width="1.6"/>
+
+  <!-- Ticks for k = -1, 0, 1, 2, 3, 4, 5 along number line (normal = (0.4067, 0.9135), len +/-4.5px) -->
+  <g stroke="#0f766e" stroke-width="1.4">
+    <!-- k = -1: (108.8, 217.8) -->
+    <line x1="107.0" y1="213.7" x2="110.7" y2="221.9"/>
+    <!-- k = 0: (160.0, 195.0) -->
+    <line x1="158.2" y1="190.9" x2="161.8" y2="199.1"/>
+    <!-- k = 1: (211.2, 172.2) -->
+    <line x1="209.3" y1="168.1" x2="213.0" y2="176.3"/>
+    <!-- k = 2: (262.3, 149.4) -->
+    <line x1="260.5" y1="145.3" x2="264.1" y2="153.6"/>
+    <!-- k = 3: (313.5, 126.7) -->
+    <line x1="311.6" y1="122.6" x2="315.3" y2="130.8"/>
+    <!-- k = 4: (364.6, 103.9) -->
+    <line x1="362.8" y1="99.8" x2="366.5" y2="108.0"/>
+    <!-- k = 5: (415.8, 81.1) -->
+    <line x1="414.0" y1="77.0" x2="417.6" y2="85.2"/>
+  </g>
+  <g font-family="Georgia, Cambria, serif" font-size="11.5" fill="#78716c" text-anchor="middle">
+    <text x="116" y="236">−1</text>
+    <text x="167" y="213">0</text>
+    <text x="218" y="190">1</text>
+    <text x="270" y="167">2</text>
+    <text x="321" y="144">3</text>
+    <text x="372" y="121">4</text>
+    <text x="424" y="99">5</text>
+  </g>
+
+  <!-- Step 1: Perpendicular projection drop line from x(207.7, 81.8) to P(241.85, 158.56) -->
+  <line x1="207.7" y1="81.8" x2="241.85" y2="158.56" stroke="#78716c" stroke-width="1.4" stroke-dasharray="4 3"/>
+
+  <!-- Exact 90-degree square at P(241.85, 158.56) -->
+  <path d="M 238.60 151.25 L 245.91 148.00 L 249.16 155.30" fill="none" stroke="#78716c" stroke-width="1.1"/>
+
+  <!-- Vector v (length 2 -> O(160, 195) to k=2 (262.3, 149.4)) -->
+  <line x1="160" y1="195" x2="258.5" y2="151.1" stroke="#9a3412" stroke-width="2.5" marker-end="url(#vd-v)"/>
+
+  <!-- Vector x (O(160, 195) to (207.7, 81.8)) -->
+  <line x1="160" y1="195" x2="206.1" y2="85.5" stroke="#1d4ed8" stroke-width="2.3" marker-end="url(#vd-x)"/>
+
+  <!-- Projection point P (k=1.6: 241.85, 158.56) -->
+  <circle cx="241.85" cy="158.56" r="4" fill="#0f766e" stroke="#faf8f5" stroke-width="1.4"/>
+
+  <!-- Scaled result point Q = v · x (k=3.2: 323.71, 122.11) -->
+  <circle cx="323.71" cy="122.11" r="4.5" fill="#9a3412" stroke="#faf8f5" stroke-width="1.5"/>
+
+  <!-- Step 2: Curved scaling arrow from P(241.85, 158.56) up and over to Q(323.71, 122.11) -->
+  <path d="M 244 152 Q 268 95, 319 116" fill="none" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#vd-scale)"/>
+
+  <!-- Origin dot -->
+  <circle cx="160" cy="195" r="3" fill="#1c1917"/>
+
+  <!-- Header & 2-step subtitle -->
+  <text x="22" y="34" font-family="Georgia, Cambria, serif" font-size="15.5" fill="#1c1917">
+    Dual view of <tspan font-style="italic" fill="#9a3412">v</tspan>: <tspan font-style="italic" fill="#1d4ed8">x</tspan> ↦ <tspan font-style="italic" fill="#9a3412">v</tspan> · <tspan font-style="italic" fill="#1d4ed8">x</tspan>
+  </text>
+  <text x="22" y="53" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" fill="#78716c">1. Project x onto v   →   2. Scale by ‖v‖</text>
+
+  <!-- Vector & step labels -->
+  <text x="195" y="79" font-family="Georgia, Cambria, serif" font-style="italic" font-size="15" font-weight="600" fill="#1d4ed8">x</text>
+  <text x="208" y="140" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="10.5" fill="#78716c" text-anchor="middle">1. proj</text>
+  <text x="255" y="185" font-family="Georgia, Cambria, serif" font-style="italic" font-size="14.5" font-weight="600" fill="#9a3412">v <tspan font-style="normal" font-weight="400" font-size="11" fill="#78716c">(‖v‖ = 2)</tspan></text>
+
+  <!-- Scale pill above curved arrow -->
+  <rect x="260" y="78" width="60" height="22" rx="11" fill="#faf8f5" stroke="#e7e2d8" stroke-width="1"/>
+  <text x="290" y="93" text-anchor="middle" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="11" font-weight="500" fill="#0f766e">2. × ‖v‖</text>
+
+  <!-- Output label pill for v · x -->
+  <rect x="334" y="134" width="114" height="26" rx="6" fill="#faf8f5" stroke="#e7e2d8" stroke-width="1"/>
+  <text x="391" y="151" text-anchor="middle" font-family="Georgia, Cambria, serif" font-size="13.5" fill="#1c1917">
+    <tspan font-style="italic" font-weight="600" fill="#9a3412">v</tspan> · <tspan font-style="italic" font-weight="600" fill="#1d4ed8">x</tspan> = 3.2
+  </text>
+</svg>

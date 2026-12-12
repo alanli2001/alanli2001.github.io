@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 250" width="560" height="250" role="img" aria-label="Before and after a 2D linear transformation: straight parallel grid lines remain evenly spaced and v = i-hat + j-hat maps to T(v) = T(i-hat) + T(j-hat)">
+  <defs>
+    <clipPath id="clip-left">
+      <rect x="20" y="34" width="210" height="196" rx="6"/>
+    </clipPath>
+    <clipPath id="clip-right">
+      <rect x="330" y="34" width="210" height="196" rx="6"/>
+    </clipPath>
+    <marker id="lt-i" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#15803d"/>
+    </marker>
+    <marker id="lt-j" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="lt-v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#9a3412"/>
+    </marker>
+    <marker id="lt-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#57534e"/>
+    </marker>
+  </defs>
+
+  <rect width="560" height="250" rx="8" fill="#f6f3ec"/>
+
+  <!-- Panel headers -->
+  <text x="125" y="24" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#78716c">Input space</text>
+  <text x="435" y="24" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#78716c">Transformed space</text>
+
+  <!-- LEFT PANEL (origin 105, 168; step 40px) -->
+  <rect x="20" y="34" width="210" height="196" rx="6" fill="#faf8f5" stroke="#e7e2d8" stroke-width="1"/>
+  <g clip-path="url(#clip-left)">
+    <g stroke="#ece7dd" stroke-width="1">
+      <line x1="25" y1="34" x2="25" y2="230"/><line x1="65" y1="34" x2="65" y2="230"/>
+      <line x1="145" y1="34" x2="145" y2="230"/><line x1="185" y1="34" x2="185" y2="230"/><line x1="225" y1="34" x2="225" y2="230"/>
+      <line x1="20" y1="48" x2="230" y2="48"/><line x1="20" y1="88" x2="230" y2="88"/>
+      <line x1="20" y1="128" x2="230" y2="128"/><line x1="20" y1="208" x2="230" y2="208"/>
+    </g>
+    <g stroke="#d6cfc3" stroke-width="1.2">
+      <line x1="105" y1="34" x2="105" y2="230"/>
+      <line x1="20" y1="168" x2="230" y2="168"/>
+    </g>
+    <!-- i-hat (105, 168) -> (145, 168) -->
+    <line x1="105" y1="168" x2="142" y2="168" stroke="#15803d" stroke-width="2.2" marker-end="url(#lt-i)"/>
+    <!-- j-hat (105, 168) -> (105, 128) -->
+    <line x1="105" y1="168" x2="105" y2="131" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#lt-j)"/>
+    <!-- v = i + j (105, 168) -> (145, 128) -->
+    <line x1="105" y1="168" x2="142.5" y2="130.5" stroke="#9a3412" stroke-width="2.3" marker-end="url(#lt-v)"/>
+    <circle cx="105" cy="168" r="2.8" fill="#1c1917"/>
+
+    <text x="150" y="182" font-family="Georgia, Cambria, serif" font-style="italic" font-size="13.5" fill="#15803d">î</text>
+    <text x="90" y="131" font-family="Georgia, Cambria, serif" font-style="italic" font-size="13.5" fill="#1d4ed8">ĵ</text>
+    <text x="152" y="124" font-family="Georgia, Cambria, serif" font-style="italic" font-size="14" font-weight="600" fill="#9a3412">v</text>
+  </g>
+
+  <!-- MIDDLE ARROW -->
+  <line x1="246" y1="132" x2="310" y2="132" stroke="#57534e" stroke-width="1.6" marker-end="url(#lt-arr)"/>
+  <text x="280" y="120" text-anchor="middle" font-family="Georgia, Cambria, serif" font-style="italic" font-size="15" fill="#1c1917">T</text>
+  <text x="280" y="150" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#78716c">linear</text>
+
+  <!-- RIGHT PANEL (origin 425, 174; T(i) = (56, -18), T(j) = (-20, -46)) -->
+  <rect x="330" y="34" width="210" height="196" rx="6" fill="#faf8f5" stroke="#e7e2d8" stroke-width="1"/>
+  <g clip-path="url(#clip-right)">
+    <!-- Background reference axes (very faint) -->
+    <g stroke="#ece7dd" stroke-width="1" stroke-dasharray="3 3">
+      <line x1="425" y1="34" x2="425" y2="230"/>
+      <line x1="330" y1="174" x2="540" y2="174"/>
+    </g>
+    <!-- Transformed parallel grid lines along T(i) = (56, -18), offset by k * T(j) = k * (-20, -46) -->
+    <g stroke="#e0d9cc" stroke-width="1">
+      <line x1="217" y1="302" x2="665" y2="158"/>
+      <line x1="197" y1="256" x2="645" y2="112"/>
+      <line x1="177" y1="210" x2="625" y2="66"/>
+      <line x1="157" y1="164" x2="605" y2="20"/>
+      <line x1="137" y1="118" x2="585" y2="-26"/>
+      <!-- Transformed parallel grid lines along T(j) = (-20, -46), offset by k * T(i) = k * (56, -18) -->
+      <line x1="393" y1="394" x2="233" y2="26"/>
+      <line x1="449" y1="376" x2="289" y2="8"/>
+      <line x1="505" y1="358" x2="345" y2="-10"/>
+      <line x1="561" y1="340" x2="401" y2="-28"/>
+      <line x1="617" y1="322" x2="457" y2="-46"/>
+    </g>
+    <!-- Transformed primary axes (through origin along T(i) and T(j)) -->
+    <g stroke="#cfc8bc" stroke-width="1.2">
+      <line x1="197" y1="256" x2="645" y2="112"/>
+      <line x1="505" y1="358" x2="345" y2="-10"/>
+    </g>
+    <!-- T(i) (425, 174) -> (481, 156) -->
+    <line x1="425" y1="174" x2="478" y2="157" stroke="#15803d" stroke-width="2.2" marker-end="url(#lt-i)"/>
+    <!-- T(j) (425, 174) -> (405, 128) -->
+    <line x1="425" y1="174" x2="406.5" y2="131" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#lt-j)"/>
+    <!-- T(v) = T(i) + T(j) (425, 174) -> (461, 110) -->
+    <line x1="425" y1="174" x2="459.2" y2="113.2" stroke="#9a3412" stroke-width="2.3" marker-end="url(#lt-v)"/>
+    <circle cx="425" cy="174" r="2.8" fill="#1c1917"/>
+
+    <text x="485" y="168" font-family="Georgia, Cambria, serif" font-style="italic" font-size="13" fill="#15803d">T(î)</text>
+    <text x="372" y="128" font-family="Georgia, Cambria, serif" font-style="italic" font-size="13" fill="#1d4ed8">T(ĵ)</text>
+    <text x="467" y="106" font-family="Georgia, Cambria, serif" font-style="italic" font-size="13.5" font-weight="600" fill="#9a3412">T(v)</text>
+  </g>
+</svg>

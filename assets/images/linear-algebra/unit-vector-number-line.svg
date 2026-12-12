@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 230" width="560" height="230" role="img" aria-label="A 1D number line tilted along unit vector u-hat embedded in 2D space">
+  <defs>
+    <marker id="arr-u" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#9a3412"/>
+    </marker>
+  </defs>
+
+  <!-- Warm Paper background -->
+  <rect width="560" height="230" rx="8" fill="#f6f3ec"/>
+
+  <!-- Subtle coordinate grid (origin at 260, 125; step 46px) -->
+  <g stroke="#e7e2d8" stroke-width="1">
+    <line x1="30" y1="0" x2="30" y2="230"/>
+    <line x1="76" y1="0" x2="76" y2="230"/>
+    <line x1="122" y1="0" x2="122" y2="230"/>
+    <line x1="168" y1="0" x2="168" y2="230"/>
+    <line x1="214" y1="0" x2="214" y2="230"/>
+    <line x1="306" y1="0" x2="306" y2="230"/>
+    <line x1="352" y1="0" x2="352" y2="230"/>
+    <line x1="398" y1="0" x2="398" y2="230"/>
+    <line x1="444" y1="0" x2="444" y2="230"/>
+    <line x1="490" y1="0" x2="490" y2="230"/>
+    <line x1="536" y1="0" x2="536" y2="230"/>
+
+    <line x1="0" y1="33" x2="560" y2="33"/>
+    <line x1="0" y1="79" x2="560" y2="79"/>
+    <line x1="0" y1="171" x2="560" y2="171"/>
+    <line x1="0" y1="217" x2="560" y2="217"/>
+  </g>
+
+  <!-- Main axes -->
+  <g stroke="#cfc8bc" stroke-width="1.4">
+    <line x1="260" y1="0" x2="260" y2="230"/>
+    <line x1="0" y1="125" x2="560" y2="125"/>
+  </g>
+
+  <!-- Tilted number line along u-hat (angle 28 deg; step = (40.615, -21.596)) -->
+  <line x1="65" y1="228.7" x2="495" y2="0" stroke="#0f766e" stroke-width="1.8"/>
+
+  <!-- Perpendicular tick marks along the number line -->
+  <g stroke="#0f766e" stroke-width="1.5">
+    <!-- k = -3: (138.2, 189.8) -->
+    <line x1="135.8" y1="185.4" x2="140.5" y2="194.2"/>
+    <!-- k = -2: (178.8, 168.2) -->
+    <line x1="176.4" y1="163.8" x2="181.1" y2="172.6"/>
+    <!-- k = -1: (219.4, 146.6) -->
+    <line x1="217.0" y1="142.2" x2="221.7" y2="151.0"/>
+    <!-- k = 0: (260.0, 125.0) -->
+    <line x1="257.6" y1="120.6" x2="262.4" y2="129.4"/>
+    <!-- k = 1: (300.6, 103.4) -->
+    <line x1="298.3" y1="99.0" x2="303.0" y2="107.8"/>
+    <!-- k = 2: (341.2, 81.8) -->
+    <line x1="338.9" y1="77.4" x2="343.6" y2="86.2"/>
+    <!-- k = 3: (381.8, 60.2) -->
+    <line x1="379.5" y1="55.8" x2="384.2" y2="64.6"/>
+    <!-- k = 4: (422.5, 38.6) -->
+    <line x1="420.1" y1="34.2" x2="424.8" y2="43.0"/>
+  </g>
+
+  <!-- Tick labels -->
+  <g font-family="Georgia, Cambria, serif" font-size="12.5" fill="#57534e" text-anchor="middle">
+    <text x="147" y="207">−3</text>
+    <text x="188" y="186">−2</text>
+    <text x="228" y="164">−1</text>
+    <text x="268" y="143">0</text>
+    <text x="309" y="121">1</text>
+    <text x="349" y="99">2</text>
+    <text x="390" y="78">3</text>
+    <text x="431" y="56">4</text>
+  </g>
+
+  <!-- Unit vector u-hat from O(260, 125) to k=1 (300.6, 103.4) -->
+  <line x1="260" y1="125" x2="297.5" y2="105.05" stroke="#9a3412" stroke-width="2.6" marker-end="url(#arr-u)"/>
+  <circle cx="260" cy="125" r="3" fill="#1c1917"/>
+
+  <!-- Label u-hat -->
+  <text x="285" y="96" font-family="Georgia, Cambria, serif" font-size="16" font-weight="600" fill="#9a3412">û</text>
+</svg>

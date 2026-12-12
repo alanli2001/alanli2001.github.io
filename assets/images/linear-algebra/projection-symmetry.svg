@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" width="560" height="300" role="img" aria-label="Scaling v to 2v breaks equal-length symmetry while scaling the dot product linearly: (2v) dot w = 2(v dot w)">
+  <defs>
+    <marker id="arr-v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#9a3412"/>
+    </marker>
+    <marker id="arr-w" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arr-proj" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0f766e"/>
+    </marker>
+  </defs>
+
+  <!-- Warm Paper background -->
+  <rect width="560" height="300" rx="8" fill="#f6f3ec"/>
+
+  <!-- Subtle coordinate grid (origin at 200, 220; step 55px) -->
+  <g stroke="#e7e2d8" stroke-width="1">
+    <line x1="35" y1="0" x2="35" y2="300"/>
+    <line x1="90" y1="0" x2="90" y2="300"/>
+    <line x1="145" y1="0" x2="145" y2="300"/>
+    <line x1="255" y1="0" x2="255" y2="300"/>
+    <line x1="310" y1="0" x2="310" y2="300"/>
+    <line x1="365" y1="0" x2="365" y2="300"/>
+    <line x1="420" y1="0" x2="420" y2="300"/>
+    <line x1="475" y1="0" x2="475" y2="300"/>
+    <line x1="530" y1="0" x2="530" y2="300"/>
+
+    <line x1="0" y1="55" x2="560" y2="55"/>
+    <line x1="0" y1="110" x2="560" y2="110"/>
+    <line x1="0" y1="165" x2="560" y2="165"/>
+    <line x1="0" y1="275" x2="560" y2="275"/>
+  </g>
+
+  <!-- Main axes -->
+  <g stroke="#cfc8bc" stroke-width="1.4">
+    <line x1="200" y1="0" x2="200" y2="300"/>
+    <line x1="0" y1="220" x2="560" y2="220"/>
+  </g>
+
+  <!-- Line of symmetry y = x between v and w -->
+  <line x1="120" y1="300" x2="400" y2="20" stroke="#78716c" stroke-width="1.3" stroke-dasharray="5 5"/>
+  <text x="278" y="128" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" fill="#78716c" transform="rotate(-45 278 128)">line of symmetry</text>
+
+  <!-- Perpendicular drop line from w (227.5, 110) to P (251.76, 207.06) -->
+  <line x1="227.5" y1="110" x2="251.76" y2="207.06" stroke="#78716c" stroke-width="1.3" stroke-dasharray="3 3"/>
+
+  <!-- Exact 90-degree marker at P (251.76, 207.06) -->
+  <path d="M 249.58 198.33 L 258.31 196.15 L 260.49 204.88" fill="none" stroke="#78716c" stroke-width="1.1"/>
+
+  <!-- Vector 2v from O(200, 220) to (420, 165) -->
+  <line x1="200" y1="220" x2="416" y2="166" stroke="#9a3412" stroke-width="2.2" marker-end="url(#arr-v)"/>
+
+  <!-- Midpoint tick marking original v at (310, 192.5) -->
+  <line x1="308.5" y1="186.5" x2="311.5" y2="198.5" stroke="#9a3412" stroke-width="1.8"/>
+
+  <!-- Projection segment from O(200, 220) to P(251.76, 207.06) -->
+  <line x1="200" y1="220" x2="249" y2="207.75" stroke="#0f766e" stroke-width="2.6" marker-end="url(#arr-proj)"/>
+
+  <!-- Vector w from O(200, 220) to (227.5, 110) -->
+  <line x1="200" y1="220" x2="226.5" y2="114" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#arr-w)"/>
+
+  <!-- Origin dot -->
+  <circle cx="200" cy="220" r="3" fill="#1c1917"/>
+
+  <!-- Annotations -->
+  <text x="26" y="42" font-family="Georgia, Cambria, serif" font-size="16" fill="#1c1917">Symmetry is broken</text>
+  <text x="26" y="61" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" fill="#78716c">Scaling v scales the dot product linearly</text>
+
+  <!-- Vector labels -->
+  <text x="236" y="122" font-family="Georgia, Cambria, serif" font-style="italic" font-size="15.5" font-weight="600" fill="#1d4ed8">w</text>
+  <text x="307" y="180" font-family="Georgia, Cambria, serif" font-style="italic" font-size="13.5" fill="#9a3412">v</text>
+  <text x="428" y="170" font-family="Georgia, Cambria, serif" font-size="15.5" font-weight="600" fill="#9a3412">2<tspan font-style="italic">v</tspan></text>
+  <text x="216" y="239" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" fill="#0f766e">proj</text>
+
+  <!-- Equation callout -->
+  <rect x="336" y="232" width="194" height="36" rx="6" fill="#faf8f5" stroke="#e7e2d8" stroke-width="1"/>
+  <text x="433" y="255" text-anchor="middle" font-family="Georgia, Cambria, serif" font-size="15" fill="#1c1917">
+    (2<tspan font-style="italic" fill="#9a3412">v</tspan>) · <tspan font-style="italic" fill="#1d4ed8">w</tspan> = 2(<tspan font-style="italic" fill="#9a3412">v</tspan> · <tspan font-style="italic" fill="#1d4ed8">w</tspan>)
+  </text>
+</svg>

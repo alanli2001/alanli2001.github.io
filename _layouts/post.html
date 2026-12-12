@@ -17,7 +17,21 @@
   <script>
     document.addEventListener("DOMContentLoaded", function () {
       var target = document.querySelector(".post-content");
-      if (target && typeof renderMathInElement === "function") {
+      if (!target) return;
+      if (typeof katex !== "undefined") {
+        target.querySelectorAll('script[type^="math/tex"]').forEach(function (el) {
+          var isDisplay = el.type.indexOf("mode=display") !== -1;
+          var wrapper = document.createElement(isDisplay ? "div" : "span");
+          try {
+            katex.render(el.textContent, wrapper, {
+              displayMode: isDisplay,
+              throwOnError: false
+            });
+            el.parentNode.replaceChild(wrapper, el);
+          } catch (e) {}
+        });
+      }
+      if (typeof renderMathInElement === "function") {
         renderMathInElement(target, {
           delimiters: [
             {left: "$$", right: "$$", display: true},

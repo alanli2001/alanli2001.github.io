@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" width="560" height="300" role="img" aria-label="Line of symmetry between basis vector i-hat and unit vector u-hat shows projecting i-hat onto u-hat lands at u_x">
+  <defs>
+    <marker id="arr-u2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#9a3412"/>
+    </marker>
+    <marker id="arr-i" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#15803d"/>
+    </marker>
+    <marker id="arr-ux" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#b45309"/>
+    </marker>
+  </defs>
+
+  <!-- Warm Paper background -->
+  <rect width="560" height="300" rx="8" fill="#f6f3ec"/>
+
+  <!-- Subtle coordinate grid (origin at 220, 190; unit = 120px, subgrid = 60px) -->
+  <g stroke="#e7e2d8" stroke-width="1">
+    <line x1="40" y1="0" x2="40" y2="300"/>
+    <line x1="100" y1="0" x2="100" y2="300"/>
+    <line x1="160" y1="0" x2="160" y2="300"/>
+    <line x1="280" y1="0" x2="280" y2="300"/>
+    <line x1="340" y1="0" x2="340" y2="300"/>
+    <line x1="400" y1="0" x2="400" y2="300"/>
+    <line x1="460" y1="0" x2="460" y2="300"/>
+    <line x1="520" y1="0" x2="520" y2="300"/>
+
+    <line x1="0" y1="10" x2="560" y2="10"/>
+    <line x1="0" y1="70" x2="560" y2="70"/>
+    <line x1="0" y1="130" x2="560" y2="130"/>
+    <line x1="0" y1="250" x2="560" y2="250"/>
+  </g>
+
+  <!-- Main axes -->
+  <g stroke="#cfc8bc" stroke-width="1.4">
+    <line x1="220" y1="0" x2="220" y2="300"/>
+    <line x1="0" y1="190" x2="560" y2="190"/>
+  </g>
+
+  <!-- Tilted number line along u-hat (theta = 34 deg; unit step = (99.48, -67.10)) -->
+  <line x1="57" y1="300" x2="502" y2="0" stroke="#0f766e" stroke-width="1.6"/>
+
+  <!-- Ticks on tilted number line: k = -1, 0, 1, 2 -->
+  <g stroke="#0f766e" stroke-width="1.5">
+    <!-- k = -1: (120.52, 257.10) -->
+    <line x1="117.7" y1="253.0" x2="123.3" y2="261.2"/>
+    <!-- k = 0: (220.00, 190.00) -->
+    <line x1="217.2" y1="185.9" x2="222.8" y2="194.1"/>
+    <!-- k = 1: (319.48, 122.90) -->
+    <line x1="316.7" y1="118.8" x2="322.3" y2="127.0"/>
+    <!-- k = 2: (418.97, 55.79) -->
+    <line x1="416.2" y1="51.7" x2="421.8" y2="59.9"/>
+  </g>
+  <g font-family="Georgia, Cambria, serif" font-size="12" fill="#57534e">
+    <text x="122" y="276">−1</text>
+    <text x="225" y="207">0</text>
+    <text x="328" y="134">1</text>
+    <text x="427" y="68">2</text>
+  </g>
+
+  <!-- Line of symmetry bisecting i-hat (0 deg) and u-hat (34 deg) -> exact 17 deg -->
+  <line x1="28" y1="248.7" x2="506" y2="102.6" stroke="#78716c" stroke-width="1.4" stroke-dasharray="6 5"/>
+  <text x="58" y="232" font-family="Georgia, Cambria, serif" font-size="13" fill="#57534e" transform="rotate(-17 58 232)">Line of symmetry</text>
+
+  <!-- Projection drop line 1: u-hat (319.48, 122.90) straight down to P_x (319.48, 190) -->
+  <line x1="319.48" y1="122.90" x2="319.48" y2="190" stroke="#b45309" stroke-width="1.3" stroke-dasharray="3.5 3.5"/>
+
+  <!-- Projection drop line 2: i-hat (340, 190) perpendicular to u-hat at P_u (302.48, 134.37) -->
+  <line x1="340" y1="190" x2="302.48" y2="134.37" stroke="#15803d" stroke-width="1.3" stroke-dasharray="3.5 3.5"/>
+
+  <!-- Exact 90-degree markers at P_x and P_u -->
+  <path d="M 319.48 182 L 311.48 182 L 311.48 190" fill="none" stroke="#b45309" stroke-width="1.1"/>
+  <path d="M 295.85 138.84 L 300.32 145.47 L 306.95 141.00" fill="none" stroke="#15803d" stroke-width="1.1"/>
+
+  <!-- Full basis vector i-hat from O(220, 190) to (340, 190) -->
+  <line x1="220" y1="190" x2="336" y2="190" stroke="#15803d" stroke-width="2.2" marker-end="url(#arr-i)"/>
+
+  <!-- Projection of u-hat onto i-hat: O(220, 190) to (319.48, 190) -->
+  <line x1="220" y1="190" x2="315.5" y2="190" stroke="#b45309" stroke-width="2.6" marker-end="url(#arr-ux)"/>
+
+  <!-- Full unit vector u-hat from O(220, 190) to (319.48, 122.90) -->
+  <line x1="220" y1="190" x2="316.2" y2="125.1" stroke="#9a3412" stroke-width="2.2" marker-end="url(#arr-u2)"/>
+
+  <!-- Projection of i-hat onto u-hat: O(220, 190) to P_u (302.48, 134.37) -->
+  <line x1="220" y1="190" x2="299.2" y2="136.6" stroke="#15803d" stroke-width="2.6" marker-end="url(#arr-i)"/>
+
+  <!-- Origin dot -->
+  <circle cx="220" cy="190" r="3" fill="#1c1917"/>
+
+  <!-- Title & insight -->
+  <text x="24" y="40" font-family="Georgia, Cambria, serif" font-size="16" fill="#1c1917">Where do <tspan font-style="italic" fill="#15803d">î</tspan> and <tspan font-style="italic" fill="#9a3412">ĵ</tspan> land?</text>
+  <text x="24" y="60" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" fill="#78716c">By symmetry, proj(î onto û) = proj(û onto î) = uₓ</text>
+
+  <!-- Vector & projection labels -->
+  <text x="312" y="106" font-family="Georgia, Cambria, serif" font-size="16" font-weight="600" fill="#9a3412">û</text>
+  <text x="344" y="207" font-family="Georgia, Cambria, serif" font-style="italic" font-size="16" font-weight="600" fill="#15803d">î</text>
+  <text x="275" y="135" font-family="Georgia, Cambria, serif" font-style="italic" font-size="14" fill="#15803d">u<tspan dy="3" font-size="10.5" font-style="italic">x</tspan></text>
+  <text x="291" y="210" font-family="Georgia, Cambria, serif" font-style="italic" font-size="14" fill="#b45309">u<tspan dy="3" font-size="10.5" font-style="italic">x</tspan></text>
+</svg>
