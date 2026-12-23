@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 296" width="560" height="296" role="img" aria-label="Comparison of unfused eager-mode kernels with 6 off-chip HBM transfers versus a single fused kernel with 2 HBM transfers">
+  <defs>
+    <marker id="of-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#9a3412"/>
+    </marker>
+    <marker id="of-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#15803d"/>
+    </marker>
+  </defs>
+
+  <rect width="560" height="296" rx="8" fill="#f6f3ec"/>
+
+  <!-- TOP: UNFUSED -->
+  <text x="24" y="26" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700" fill="#9a3412">Unfused (Eager Mode): 3 HBM Reads + 3 HBM Writes = 6 Off-Chip Transfers</text>
+
+  <!-- 3 Unfused Kernel Boxes -->
+  <g fill="#eef4fb" stroke="#2b6cb0" stroke-width="1.2">
+    <rect x="34" y="38" width="138" height="36" rx="5"/>
+    <rect x="211" y="38" width="138" height="36" rx="5"/>
+    <rect x="388" y="38" width="138" height="36" rx="5"/>
+  </g>
+  <g font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif" text-anchor="middle" fill="#1e3a8a">
+    <text x="103" y="53" font-size="10.5" font-weight="600">Kernel 1: x * 2</text>
+    <text x="103" y="66" font-size="9" fill="#2b6cb0">(On-Chip Registers)</text>
+
+    <text x="280" y="53" font-size="10.5" font-weight="600">Kernel 2: + bias</text>
+    <text x="280" y="66" font-size="9" fill="#2b6cb0">(On-Chip Registers)</text>
+
+    <text x="457" y="53" font-size="10.5" font-weight="600">Kernel 3: ReLU</text>
+    <text x="457" y="66" font-size="9" fill="#2b6cb0">(On-Chip Registers)</text>
+  </g>
+
+  <!-- Read / Write Arrows (Unfused) -->
+  <g stroke="#9a3412" stroke-width="1.5" marker-end="url(#of-red)">
+    <!-- Kernel 1 -->
+    <line x1="80" y1="106" x2="80" y2="78"/>
+    <line x1="126" y1="74" x2="126" y2="102"/>
+    <!-- Kernel 2 -->
+    <line x1="257" y1="106" x2="257" y2="78"/>
+    <line x1="303" y1="74" x2="303" y2="102"/>
+    <!-- Kernel 3 -->
+    <line x1="434" y1="106" x2="434" y2="78"/>
+    <line x1="480" y1="74" x2="480" y2="102"/>
+  </g>
+  <g font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" fill="#9a3412">
+    <text x="73" y="94" text-anchor="end">read</text>
+    <text x="133" y="94" text-anchor="start">write</text>
+    <text x="250" y="94" text-anchor="end">read</text>
+    <text x="310" y="94" text-anchor="start">write</text>
+    <text x="427" y="94" text-anchor="end">read</text>
+    <text x="487" y="94" text-anchor="start">write</text>
+  </g>
+
+  <!-- Unfused HBM Bar -->
+  <rect x="24" y="106" width="512" height="28" rx="5" fill="#fdf6ef" stroke="#9a3412" stroke-width="1.2"/>
+  <text x="280" y="124" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="600" fill="#9a3412">Off-Chip HBM (Slow, High Energy)</text>
+
+  <!-- Subtle divider -->
+  <line x1="24" y1="149" x2="536" y2="149" stroke="#e7e2d8" stroke-width="1"/>
+
+  <!-- BOTTOM: FUSED -->
+  <text x="24" y="170" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700" fill="#15803d">Fused Kernel (torch.compile / Triton / XLA): 1 HBM Read + 1 HBM Write = 3× Less Traffic</text>
+
+  <!-- Dashed Fused Container -->
+  <rect x="34" y="180" width="492" height="50" rx="6" fill="#edf7f0" stroke="#15803d" stroke-width="1.4" stroke-dasharray="5 3"/>
+  <text x="280" y="195" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="600" fill="#15803d">Single Fused Kernel (Intermediates Stay in On-Chip Registers / SRAM)</text>
+
+  <!-- 3 Inner Op Pills -->
+  <g fill="#faf8f5" stroke="#15803d" stroke-width="1.2">
+    <rect x="54" y="202" width="114" height="21" rx="4"/>
+    <rect x="223" y="202" width="114" height="21" rx="4"/>
+    <rect x="392" y="202" width="114" height="21" rx="4"/>
+  </g>
+  <g font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="600" text-anchor="middle" fill="#1c1917">
+    <text x="111" y="216">x * 2</text>
+    <text x="280" y="216">+ bias</text>
+    <text x="449" y="216">ReLU</text>
+  </g>
+
+  <!-- Horizontal Fused Flow Arrows -->
+  <g stroke="#15803d" stroke-width="1.6" marker-end="url(#of-green)">
+    <line x1="169" y1="212.5" x2="219" y2="212.5"/>
+    <line x1="338" y1="212.5" x2="388" y2="212.5"/>
+  </g>
+
+  <!-- Single Read / Write Arrows (Fused) -->
+  <g stroke="#15803d" stroke-width="1.6" marker-end="url(#of-green)">
+    <line x1="111" y1="256" x2="111" y2="234"/>
+    <line x1="449" y1="230" x2="449" y2="252"/>
+  </g>
+  <g font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="600" fill="#15803d">
+    <text x="103" y="247" text-anchor="end">1 read</text>
+    <text x="457" y="247" text-anchor="start">1 write</text>
+  </g>
+
+  <!-- Fused HBM Bar -->
+  <rect x="24" y="256" width="512" height="28" rx="5" fill="#edf7f0" stroke="#15803d" stroke-width="1.2"/>
+  <text x="280" y="274" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="600" fill="#15803d">Off-Chip HBM (Slow, High Energy)</text>
+</svg>
