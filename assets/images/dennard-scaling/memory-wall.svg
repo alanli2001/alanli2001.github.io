@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 272" width="560" height="272" role="img" aria-label="Log-scale energy per operation comparing 8-bit integer ops, FP16/BF16 MAC, FP32 MAC, on-chip SRAM read, and off-chip DRAM read">
+  <rect width="560" height="272" rx="8" fill="#f6f3ec"/>
+
+  <!-- Title -->
+  <text x="280" y="27" text-anchor="middle" font-family="Georgia, Cambria, serif" font-size="14" font-weight="600" fill="#1c1917">The Memory Wall: Off-Chip Data Movement Dominates Energy</text>
+
+  <!-- Vertical log gridlines (10^-1 to 10^5, x=186..534, step=58px per decade) -->
+  <g stroke="#e7e2d8" stroke-width="1" stroke-dasharray="3 3">
+    <line x1="244" y1="44" x2="244" y2="218"/>
+    <line x1="302" y1="44" x2="302" y2="218"/>
+    <line x1="360" y1="44" x2="360" y2="218"/>
+    <line x1="418" y1="44" x2="418" y2="218"/>
+    <line x1="476" y1="44" x2="476" y2="218"/>
+    <line x1="534" y1="44" x2="534" y2="218"/>
+  </g>
+
+  <!-- Axes -->
+  <g stroke="#cfc8bc" stroke-width="1.2">
+    <line x1="186" y1="44" x2="186" y2="218"/>
+    <line x1="186" y1="218" x2="538" y2="218"/>
+  </g>
+
+  <!-- Y-axis ticks -->
+  <g stroke="#cfc8bc" stroke-width="1.2">
+    <line x1="182" y1="62" x2="186" y2="62"/>
+    <line x1="182" y1="96" x2="186" y2="96"/>
+    <line x1="182" y1="130" x2="186" y2="130"/>
+    <line x1="182" y1="164" x2="186" y2="164"/>
+    <line x1="182" y1="198" x2="186" y2="198"/>
+  </g>
+
+  <!-- X-axis ticks -->
+  <g stroke="#cfc8bc" stroke-width="1.2">
+    <line x1="186" y1="218" x2="186" y2="222"/>
+    <line x1="244" y1="218" x2="244" y2="222"/>
+    <line x1="302" y1="218" x2="302" y2="222"/>
+    <line x1="360" y1="218" x2="360" y2="222"/>
+    <line x1="418" y1="218" x2="418" y2="222"/>
+    <line x1="476" y1="218" x2="476" y2="222"/>
+    <line x1="534" y1="218" x2="534" y2="222"/>
+  </g>
+
+  <!-- Y-axis labels -->
+  <g font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" fill="#1c1917" text-anchor="end">
+    <text x="176" y="66">8-bit Int Add / Mult</text>
+    <text x="176" y="100">16-bit Float (FP16/BF16) MAC</text>
+    <text x="176" y="134">32-bit Float (FP32) MAC</text>
+    <text x="176" y="168">On-chip SRAM Read (32 KB)</text>
+    <text x="176" y="202" font-weight="600">Off-chip DRAM Read (32-bit)</text>
+  </g>
+
+  <!-- Bars -->
+  <!-- 0.2 pJ: (log10(0.2)+1)*58 = 17.5 -->
+  <rect x="186" y="51" width="17.5" height="22" rx="3" fill="#15803d"/>
+  <!-- 1.5 pJ: (log10(1.5)+1)*58 = 68.2 -->
+  <rect x="186" y="85" width="68.2" height="22" rx="3" fill="#15803d"/>
+  <!-- 4.6 pJ: (log10(4.6)+1)*58 = 96.4 -->
+  <rect x="186" y="119" width="96.4" height="22" rx="3" fill="#2e8b57"/>
+  <!-- 5 pJ: (log10(5)+1)*58 = 98.5 -->
+  <rect x="186" y="153" width="98.5" height="22" rx="3" fill="#2b6cb0"/>
+  <!-- 640 pJ: (log10(640)+1)*58 = 220.8 -->
+  <rect x="186" y="187" width="220.8" height="22" rx="3" fill="#9a3412"/>
+
+  <!-- Value annotations -->
+  <g font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" fill="#57534e">
+    <text x="210" y="66">~0.2 pJ</text>
+    <text x="261" y="100">~1.5 pJ</text>
+    <text x="289" y="134">~4.6 pJ</text>
+    <text x="291" y="168">~5 pJ</text>
+    <text x="413" y="202" font-weight="600" fill="#9a3412">~640 pJ (~130× SRAM)</text>
+  </g>
+
+  <!-- X-axis tick labels -->
+  <g font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" fill="#57534e" text-anchor="middle">
+    <text x="186" y="236">10<tspan dy="-4" font-size="8">-1</tspan></text>
+    <text x="244" y="236">10<tspan dy="-4" font-size="8">0</tspan></text>
+    <text x="302" y="236">10<tspan dy="-4" font-size="8">1</tspan></text>
+    <text x="360" y="236">10<tspan dy="-4" font-size="8">2</tspan></text>
+    <text x="418" y="236">10<tspan dy="-4" font-size="8">3</tspan></text>
+    <text x="476" y="236">10<tspan dy="-4" font-size="8">4</tspan></text>
+    <text x="534" y="236">10<tspan dy="-4" font-size="8">5</tspan></text>
+  </g>
+
+  <!-- Axis caption -->
+  <text x="360" y="258" text-anchor="middle" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" fill="#78716c">Relative Energy per Operation (pJ, log scale — Horowitz 45nm ref.)</text>
+</svg>
