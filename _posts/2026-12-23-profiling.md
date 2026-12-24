@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Profiling"
+title: "Profiling Basics"
 date: 2026-12-23
 description: "Notes on the three performance regimes: compute, memory bandwidth, and overhead."
 ---
