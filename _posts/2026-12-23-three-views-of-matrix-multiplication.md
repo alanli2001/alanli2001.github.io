@@ -19,10 +19,8 @@ $$
 
 ![View 1 Inner Product: row i of A dotted with column j of B produces single scalar entry c_i,j of C](/assets/images/three-views-matmul/view1-inner-product.svg)
 
-This gives two ways to read a matrix $A$: **by columns** (where the $K$ basis vectors land in $\mathbb{R}^M$) or **by rows** (the $M$ coordinate functions):
-
-- **By rows (connection to duality)**: A linear map $\mathbb{R}^K \to \mathbb{R}^M$ outputs $M$ coordinates — equivalently, $M$ separate scalar maps $\mathbb{R}^K \to \mathbb{R}$ stacked as $A$'s rows (evaluated on $B$'s $N$ columns for an $M \times N$ output).
-- **Example**: For $A: \mathbb{R}^3 \to \mathbb{R}^2$ acting on any input $v \in \mathbb{R}^3$, row 1 ($r_1$) computes the first output coordinate $r_1 \cdot v$ and row 2 ($r_2$) computes the second $r_2 \cdot v$.
+- **Connection to duality (reading $A$ by rows)**: A linear map $\mathbb{R}^K \to \mathbb{R}^M$ outputs $M$ coordinates — equivalently, $M$ separate scalar maps $\mathbb{R}^K \to \mathbb{R}$ stacked as $A$'s rows (evaluated on $B$'s $N$ columns for an $M \times N$ output).
+    - **Example**: For $A: \mathbb{R}^3 \to \mathbb{R}^2$ acting on any input $v \in \mathbb{R}^3$, row 1 ($r_1$) computes the first output coordinate $r_1 \cdot v$ and row 2 ($r_2$) computes the second $r_2 \cdot v$.
 
 ## 2. Linear Combinations of Columns (and Rows)
 
@@ -38,7 +36,7 @@ $$
 
 ![View 2 Linear Combinations: each column j of C is a linear combination of A's columns weighted by column j of B](/assets/images/three-views-matmul/view2-linear-combination.svg)
 
-- **Column view**: Each column of $C$ is a linear combination of $A$'s columns, weighted by the corresponding column of $B$.
+- **Column view (reading $A$ by columns)**: Each column of $C$ is a linear combination of $A$'s columns (where the $K$ basis vectors land in $\mathbb{R}^M$), weighted by the corresponding column of $B$.
 - **Row view (symmetric)**: Each row of $C$ is a linear combination of $B$'s rows, weighted by the corresponding row of $A$.
 - **Connection to composition**: Directly generalizes $AB = [A b_1 \;\; A b_2]$ — each column of $B$ tracks where a basis vector landed, and $A$ forms a linear combination of its columns using those coordinates.
 
