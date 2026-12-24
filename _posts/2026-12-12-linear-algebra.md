@@ -60,6 +60,8 @@ $$
 = \begin{bmatrix} ax + by \\ cx + dy \end{bmatrix}
 $$
 
+Because every output $Mv$ is a linear combination of $M$'s columns, all possible outputs form the span of those columns (the **column space**). The dimension of that output space is the **rank** of the matrix — for example, a transformation that squishes all of 2D space onto a 1D line has **rank 1**.
+
 ## Matrix Multiplication as Composition
 
 Matrix multiplication is the composition of linear transformations: $(AB)x = Cx$. It is applied right to left — apply $B$ first, then $A$, so $A(B(x)) = (AB)x$.

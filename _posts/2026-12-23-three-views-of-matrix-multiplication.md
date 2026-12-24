@@ -5,7 +5,7 @@ date: 2026-12-23
 description: "Inner products, linear combinations of columns/rows, and sums of rank-1 outer products."
 ---
 
-*Prerequisite: [Linear Algebra Refresher](/blog/linear-algebra/) (span, linear transformations, composition, and duality).*
+*Prerequisite: [Linear Algebra Refresher](/blog/linear-algebra/) (span, linear transformations, rank, composition, and duality).*
 
 Consider matrix multiplication $C = AB$, where $A$ has shape $(M \times K)$, $B$ has shape $(K \times N)$, and $C$ has shape $(M \times N)$ — requiring $2MNK$ FLOPs ($MNK$ multiply-adds). There are three equivalent ways to compute and interpret $C$; they all produce the exact same matrix and simply reorder the $(i, j, k)$ loops.
 
@@ -66,7 +66,7 @@ $$
 $$
 
 - **Why each term is rank-1 (geometric view)**:
-    - **Span**: All columns are multiples of $a_k$, so they are linearly dependent and span a 1D line (rank-1).
+    - **Span**: All columns are multiples of $a_k$, so they are linearly dependent and span a 1D line (rank 1).
     - **Duality**: Acting on $x$, $(a_k b_k^T)x = (b_k \cdot x)\, a_k$ squishes input space to a 1D scalar measuring alignment with $b_k$, then scales $a_k$ along its 1D line (when $a = b = \hat{u}$, $\hat{u}\hat{u}^T$ is orthogonal projection onto $\hat{u}$).
 
 ![Geometric view of an outer product (a b^T)x: Step 1 squishes input x onto b to get scalar s = b dot x; Step 2 scales output direction a by s along a 1D line](/assets/images/three-views-matmul/outer-product-geometry.svg)
