@@ -2,7 +2,7 @@
 layout: post
 title: "Profiling"
 date: 2026-12-23
-description: "Notes on the three deep learning performance regimes: compute, memory bandwidth, and overhead."
+description: "Notes on the three performance regimes: compute, memory bandwidth, and overhead."
 ---
 
 Horace He's [Making Deep Learning Go Brrrr From First Principles](https://horace.io/brrr_intro.html) is a great mental model for reasoning about GPU performance — here are my notes.

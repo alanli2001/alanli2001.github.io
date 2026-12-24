@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Linear Algebra"
+title: "Linear Algebra Refresher"
 date: 2026-12-12
 description: "Notes on vectors, linear transformations, matrix multiplication, and duality."
 ---
