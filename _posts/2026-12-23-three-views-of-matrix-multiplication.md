@@ -42,21 +42,18 @@ $$
 
 ## 3. Sum of Outer Products (Rank-1 View)
 
-Rather than fixing an output row or column, step across the shared inner dimension $k$ and sum $K$ full-sized $(M \times N)$ matrices:
+Views 1 and 2 build $C$ one output entry, column, or row at a time. View 3 loops over the shared inner dimension $k$ instead: at each step, multiply column $k$ of $A$ ($a_k$, $M \times 1$) by row $k$ of $B$ ($b_k^T$, $1 \times N$) to form a full $(M \times N)$ matrix, then sum all $K$ matrices together:
 
 $$
-C = \sum_{k} (\text{col } k \text{ of } A) \otimes (\text{row } k \text{ of } B) = \sum_{k} a_k b_k^T
+C = \sum_{k} a_k \otimes b_k = \sum_{k} a_k b_k^T
 $$
-
-Unlike an **inner (dot) product** ($(1 \times K)$ row by $(K \times 1)$ column $\to$ scalar), an **outer product** $a_k b_k^T$ multiplies an $(M \times 1)$ column by a $(1 \times N)$ row to produce an $(M \times N)$ matrix.
 
 ![View 3 Sum of K Rank-1 Outer Products: C equals the sum over k of column k of A outer product row k of B](/assets/images/three-views-matmul/view3-outer-products.svg)
 
-- **Why it equals View 1**: Entry $(i, j)$ of the $k$-th outer product is $A[i, k]\, B[k, j]$, so summing across $k$ gives the exact same $\sum_k A[i, k]\, B[k, j]$ — just updating the whole $M \times N$ grid one $k$-slice at a time.
-- **Structure of one term**: Every column $j$ of $a_k b_k^T$ is $a_k$ scaled by $B[k, j]$ (and every row $i$ is $b_k^T$ scaled by $A[i, k]$):
+Each term $M_k = a_k b_k^T$ is an **outer product** — the reverse order of a dot product, expanding two vectors into a matrix rather than collapsing them into a scalar. For example:
 
 $$
-\begin{bmatrix} 2 \\ 3 \end{bmatrix}
+M_k = a_k b_k^T = \begin{bmatrix} 2 \\ 3 \end{bmatrix}
 \begin{bmatrix} 1 & 4 & -1 \end{bmatrix}
 =
 \begin{bmatrix}
@@ -65,10 +62,5 @@ $$
 \end{bmatrix}
 $$
 
-- **Why each term is rank-1 (geometric view)**:
-    - **Span**: All columns are multiples of $a_k$, so they are linearly dependent and span a 1D line (rank 1).
-    - **Duality**: Acting on $x$, $(a_k b_k^T)x = (b_k \cdot x)\, a_k$ squishes input space to a 1D scalar measuring alignment with $b_k$, then scales $a_k$ along its 1D line (when $a = b = \hat{u}$, $\hat{u}\hat{u}^T$ is orthogonal projection onto $\hat{u}$).
-
-![Geometric view of an outer product (a b^T)x: Step 1 squishes input x onto b to get scalar s = b dot x; Step 2 scales output direction a by s along a 1D line](/assets/images/three-views-matmul/outer-product-geometry.svg)
-
-Put together, $C = AB$ builds a full linear transformation by summing $K$ of these 1D (rank-1) building blocks — each listening along $b_k$ and outputting along $a_k$.
+- **Why this equals View 1**: Entry $(i, j)$ of $a_k b_k^T$ is simply $A[i, k]\, B[k, j]$. Adding all $K$ matrices entry-by-entry gives $\sum_k A[i, k]\, B[k, j]$ — the same sum as View 1, just accumulating the entire $M \times N$ grid one $k$-slice at a time.
+- **Geometric meaning**: Every column of $M_k$ is just $a_k$ scaled by the corresponding entry of $b_k^T$, so all columns lie on the single 1D line spanned by $a_k$. Summing all $K$ rank-1 pieces puts every column of $C = AB$ inside $\text{span}(a_1, \dots, a_K)$, which immediately shows $\text{rank}(AB) \le K$.
